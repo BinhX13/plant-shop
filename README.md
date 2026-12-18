@@ -5,14 +5,15 @@
 ## 1. Cài đặt (XAMPP)
 
 1. Cài XAMPP, mở **XAMPP Control Panel**, bấm **Start** cho **Apache** và **MySQL**.
-2. Giải nén dự án và đặt thư mục vào `C:\xampp\htdocs\` với tên **`plant-shop`**  
-   (đường dẫn cuối cùng: `C:\xampp\htdocs\plant-shop\index.php`).
-3. Mở trình duyệt vào `http://localhost/phpmyadmin` → tab **Import** → chọn file `sql/plant_shop.sql` → **Go**.  
+2. Tạo thư mục **`plant-shop`** trong `xampp\htdocs\`.   
+   (đường dẫn cuối cùng: `xampp\htdocs\plant-shop`).
+3. Tải về và giải nén dự án vào **`plant-shop`**.
+4. Mở trình duyệt vào `http://localhost/phpmyadmin` → tab **Import** → chọn file `plant-shop/sql/plant_shop.sql` → **Go**.  
    File tự tạo database `plant_shop` cùng dữ liệu mẫu.
-4. Nếu MySQL của bạn có đặt mật khẩu cho `root`, sửa lại trong `config/db.php` (mặc định XAMPP: user `root`, mật khẩu rỗng).
-5. Truy cập: **http://localhost/plant-shop/**
+5. Nếu MySQL của bạn có đặt mật khẩu cho `root`, sửa lại trong `config/db.php` (mặc định XAMPP: user `root`, mật khẩu rỗng).
+6. Truy cập: **http://localhost/plant-shop/**
 
-> Đặt tên thư mục khác `plant-shop` vẫn chạy được (đường dẫn gốc `BASE_URL` được tự tính), nhưng ảnh chụp báo cáo nên dùng cùng một tên cho cả nhóm.
+> Đặt tên thư mục khác `plant-shop` vẫn chạy được (đường dẫn gốc `BASE_URL` được tự tính).
 
 ## 2. Tài khoản mẫu
 
