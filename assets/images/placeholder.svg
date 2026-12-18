@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Chưa có ảnh">
+  <rect width="400" height="400" fill="#e8f5e9"/>
+  <path d="M200 250 C200 190 200 150 200 110" stroke="#2e7d32" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200 190 C150 190 125 160 120 120 C165 118 195 145 200 190 Z" fill="#43a047"/>
+  <path d="M200 160 C250 160 275 130 280 90 C235 88 205 115 200 160 Z" fill="#66bb6a"/>
+  <path d="M150 250 L250 250 L238 320 Q236 330 226 330 L174 330 Q164 330 162 320 Z" fill="#a1887f"/>
+  <rect x="145" y="240" width="110" height="16" rx="4" fill="#8d6e63"/>
+  <text x="200" y="372" font-family="Arial, sans-serif" font-size="20" fill="#607d8b" text-anchor="middle">Chưa có ảnh</text>
+</svg>
