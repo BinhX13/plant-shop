@@ -23,15 +23,7 @@
 
 Admin đăng nhập xong sẽ vào thẳng `http://localhost/plant-shop/admin/`.
 
-## 3. Thêm sản phẩm của riêng nhóm
-
-- Dùng trang **Quản trị → Sản phẩm → Thêm sản phẩm** (có upload ảnh JPG/PNG/WEBP ≤ 2 MB).
-- 20 sản phẩm mẫu trong SQL chưa có ảnh nên sẽ hiện ảnh mặc định (`assets/images/placeholder.svg`).
-  - Cách 1: vào Admin → Sản phẩm → **Sửa** từng sản phẩm mẫu và tải ảnh lên.
-  - Cách 2: chép ảnh vào `assets/uploads/products/` đúng tên như cột `image` trong SQL (ví dụ `kim-tien.jpg`).
-- Sản phẩm mẫu đã nằm trong đơn hàng mẫu nên **không xóa được** (đúng quy tắc nghiệp vụ). Muốn dọn sạch dữ liệu mẫu: xóa các dòng `INSERT` của `products`, `orders`, `order_details` trong `sql/plant_shop.sql` rồi import lại.
-
-## 4. Cấu trúc thư mục
+## 3. Cấu trúc thư mục
 
 ```
 plant-shop/
@@ -57,7 +49,7 @@ plant-shop/
 └── sql/plant_shop.sql        Tạo database + dữ liệu mẫu
 ```
 
-## 5. Quy tắc nghiệp vụ đã cài đặt
+## 4. Quy tắc nghiệp vụ đã cài đặt
 
 - Đặt hàng **bắt buộc đăng nhập**, thanh toán COD. Giá và tổng tiền luôn tính lại từ CSDL ở phía server.
 - Đặt hàng chạy trong **transaction**: khóa dòng sản phẩm, kiểm tra tồn kho, tạo đơn, trừ kho; lỗi thì rollback.
@@ -66,15 +58,6 @@ plant-shop/
 - Không xóa danh mục còn sản phẩm; không xóa sản phẩm đã có trong đơn hàng.
 - Khách chỉ xem được đơn hàng của chính mình (chống truy cập đơn người khác bằng cách sửa `id` trên URL).
 
-## 6. Bảo mật đã áp dụng
+## 5. Bảo mật đã áp dụng
 
 Prepared statements (PDO) cho mọi truy vấn có dữ liệu người dùng · `password_hash`/`password_verify` · `e()` escape mọi dữ liệu in ra HTML · CSRF token cho mọi form POST · `session_regenerate_id` khi đăng nhập · whitelist cho `ORDER BY` · kiểm tra ảnh upload bằng nội dung thật (`getimagesize`), đổi tên ngẫu nhiên · chặn open redirect.
-
-## 7. Lỗi thường gặp
-
-| Hiện tượng | Cách xử lý |
-| :--- | :--- |
-| "Không thể kết nối cơ sở dữ liệu" | Chưa bật MySQL trong XAMPP, chưa import `plant_shop.sql`, hoặc sai mật khẩu trong `config/db.php` |
-| Trang mất CSS, link bị sai | Thư mục dự án không nằm trong `htdocs`, hoặc mở bằng đường dẫn `file://` thay vì `http://localhost/...` |
-| Không upload được ảnh | Kiểm tra thư mục `assets/uploads/products/` có tồn tại; ảnh phải ≤ 2 MB và là JPG/PNG/WEBP |
-| Lỗi `Call to undefined function mb_strlen` | Bật `extension=mbstring` trong `php.ini` (XAMPP thường đã bật sẵn) |
