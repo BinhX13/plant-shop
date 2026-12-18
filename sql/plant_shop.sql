@@ -2,7 +2,8 @@
 -- ĐỒ ÁN: WEBSITE BÁN CÂY CẢNH VÀ DỤNG CỤ LÀM VƯỜN (Plant & Garden Shop)
 -- File: sql/plant_shop.sql
 -- Hệ quản trị: MySQL / MariaDB (XAMPP) - phpMyAdmin
--- Cách dùng: phpMyAdmin -> tab Import -> chọn file này -> Go
+-- Cách dùng: phpMyAdmin (trang chủ, KHÔNG chọn database) -> tab Import -> chọn file này -> Go
+-- Lưu ý: file này XÓA và TẠO LẠI database plant_shop mỗi lần import.
 --
 -- TÀI KHOẢN MẪU:
 --   admin      / admin123   (quản trị viên)
@@ -16,18 +17,15 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- ---------------------------------------------------------------------
 -- 1. TẠO DATABASE
 -- ---------------------------------------------------------------------
-CREATE DATABASE IF NOT EXISTS `plant_shop`
+-- Xóa database cũ (nếu có) rồi tạo lại từ đầu để không bị trùng dữ liệu khi import nhiều lần.
+-- CẢNH BÁO: toàn bộ dữ liệu hiện có trong plant_shop (kể cả đơn hàng mới tạo) sẽ bị mất.
+DROP DATABASE IF EXISTS `plant_shop`;
+
+CREATE DATABASE `plant_shop`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
 USE `plant_shop`;
-
--- Xóa bảng cũ (theo thứ tự con -> cha) để có thể import lại nhiều lần
-DROP TABLE IF EXISTS `order_details`;
-DROP TABLE IF EXISTS `orders`;
-DROP TABLE IF EXISTS `products`;
-DROP TABLE IF EXISTS `categories`;
-DROP TABLE IF EXISTS `users`;
 
 -- ---------------------------------------------------------------------
 -- 2. BẢNG users: tài khoản admin và khách hàng
@@ -150,57 +148,57 @@ INSERT INTO `categories` (`id`, `name`, `description`) VALUES
 (5, 'Phân bón',           'Phân bón hữu cơ, phân vô cơ và đất trồng chuyên dụng giúp cây phát triển khỏe mạnh.');
 
 -- ---------------------------------------------------------------------
--- products: 20 sản phẩm (tồn kho là số sau khi trừ các đơn mẫu bên dưới)
+-- products: 20 sản phẩm (ảnh là file đã upload qua trang Admin, nằm trong assets/uploads/products/)
 -- ---------------------------------------------------------------------
 INSERT INTO `products` (`id`, `category_id`, `name`, `price`, `stock`, `image`, `description`, `is_featured`, `created_at`) VALUES
 -- Cây trong nhà
-(1, 1, 'Cây Kim Tiền', 185000, 28, 'assets/uploads/products/kim-tien.jpg',
+(1, 1, 'Cây Kim Tiền', 185000, 28, 'assets/uploads/products/f6808606b91ecdea.jpg',
  'Cây Kim Tiền mang ý nghĩa phong thủy về tài lộc.\nÁnh sáng: thích ánh sáng gián tiếp, chịu được bóng râm.\nTưới nước: 1 lần/tuần, để đất khô giữa hai lần tưới.\nChiều cao khoảng 40 - 50 cm (cả chậu).', 1, '2026-11-24 09:00:00'),
-(2, 1, 'Cây Lưỡi Hổ', 120000, 39, 'assets/uploads/products/luoi-ho.jpg',
+(2, 1, 'Cây Lưỡi Hổ', 120000, 39, 'assets/uploads/products/1bc4d6debfadbb0d.jpg',
  'Cây Lưỡi Hổ có khả năng lọc không khí tốt, rất dễ chăm sóc.\nÁnh sáng: chịu được cả nắng nhẹ và bóng râm.\nTưới nước: 10 - 14 ngày/lần.\nChiều cao khoảng 35 - 45 cm.', 1, '2026-11-24 09:10:00'),
-(3, 1, 'Cây Trầu Bà Đế Vương', 250000, 20, 'assets/uploads/products/trau-ba-de-vuong.jpg',
+(3, 1, 'Cây Trầu Bà Đế Vương', 250000, 20, 'assets/uploads/products/bb7b8068259fd1d2.jpg',
  'Cây Trầu Bà Đế Vương có lá to bản màu đỏ tía sang trọng.\nÁnh sáng: ánh sáng khuếch tán, tránh nắng gắt.\nTưới nước: giữ ẩm vừa phải, 2 lần/tuần.\nChiều cao khoảng 50 - 60 cm.', 0, '2026-11-25 10:00:00'),
-(4, 1, 'Cây Monstera Lá Xẻ', 320000, 14, 'assets/uploads/products/monstera.jpg',
+(4, 1, 'Cây Monstera Lá Xẻ', 320000, 14, 'assets/uploads/products/a1fdc2b2f6b373c1.jpg',
  'Cây Monstera với lá xẻ độc đáo, là biểu tượng của phong cách nội thất hiện đại.\nÁnh sáng: ánh sáng sáng gián tiếp.\nTưới nước: 1 lần/tuần.\nChiều cao khoảng 60 - 70 cm.', 1, '2026-11-26 08:30:00'),
 
 -- Sen đá
-(5, 2, 'Sen Đá Kim Cương', 35000, 57, 'assets/uploads/products/sen-da-kim-cuong.jpg',
+(5, 2, 'Sen Đá Kim Cương', 35000, 57, 'assets/uploads/products/94dc2ef0af65ce63.jpg',
  'Sen đá Kim Cương có hình dáng như bông hoa, lá dày màu xanh phấn.\nÁnh sáng: cần nhiều nắng, ít nhất 4 giờ/ngày.\nTưới nước: 5 - 7 ngày/lần, tránh đọng nước.\nĐường kính khoảng 4 - 5 cm (chậu nhựa nhỏ).', 1, '2026-11-26 09:00:00'),
-(6, 2, 'Sen Đá Nâu', 30000, 48, 'assets/uploads/products/sen-da-nau.jpg',
+(6, 2, 'Sen Đá Nâu', 30000, 48, 'assets/uploads/products/aa0b9afa2655b31a.jpg',
  'Sen đá Nâu có màu nâu đỏ nổi bật, dễ trồng và dễ nhân giống.\nÁnh sáng: nắng sáng và nắng chiều nhẹ.\nTưới nước: 5 - 7 ngày/lần.\nĐường kính khoảng 4 cm.', 0, '2026-11-26 09:10:00'),
-(7, 2, 'Xương Rồng Mini', 25000, 80, 'assets/uploads/products/xuong-rong-mini.jpg',
+(7, 2, 'Xương Rồng Mini', 25000, 80, 'assets/uploads/products/dd2a2f254c4a41e4.jpg',
  'Xương rồng mini nhỏ gọn, phù hợp trang trí bàn làm việc.\nÁnh sáng: thích nắng trực tiếp.\nTưới nước: 10 ngày/lần, chịu hạn tốt.\nChiều cao khoảng 8 - 10 cm.', 0, '2026-11-27 10:00:00'),
-(8, 2, 'Sen Đá Thạch Ngọc', 40000, 45, 'assets/uploads/products/sen-da-thach-ngoc.jpg',
+(8, 2, 'Sen Đá Thạch Ngọc', 40000, 45, 'assets/uploads/products/3c2608a0707ef768.jpg',
  'Sen đá Thạch Ngọc có lá mọng nước, màu xanh ngọc đẹp mắt.\nÁnh sáng: nắng nhẹ đến nắng vừa.\nTưới nước: 7 ngày/lần.\nĐường kính khoảng 5 cm.', 0, '2026-11-27 10:20:00'),
 
 -- Chậu cảnh
-(9, 3, 'Chậu Sứ Trắng Tròn', 90000, 34, 'assets/uploads/products/chau-su-trang.jpg',
+(9, 3, 'Chậu Sứ Trắng Tròn', 90000, 34, 'assets/uploads/products/7c595214a831cc37.webp',
  'Chậu sứ trắng tròn, men bóng, có lỗ thoát nước và đĩa lót.\nKích thước: đường kính 18 cm, cao 16 cm.\nPhù hợp cây trong nhà cỡ nhỏ và vừa.', 0, '2026-11-28 08:00:00'),
-(10, 3, 'Chậu Xi Măng Vuông', 75000, 38, 'assets/uploads/products/chau-xi-mang.jpg',
+(10, 3, 'Chậu Xi Măng Vuông', 75000, 38, 'assets/uploads/products/d7c4c09c027e6ce6.jpg',
  'Chậu xi măng vuông phong cách tối giản, bền và chắc chắn.\nKích thước: 15 x 15 x 15 cm.\nCó lỗ thoát nước ở đáy.', 0, '2026-11-28 08:30:00'),
-(11, 3, 'Chậu Nhựa Treo', 45000, 60, 'assets/uploads/products/chau-nhua-treo.jpg',
+(11, 3, 'Chậu Nhựa Treo', 45000, 60, 'assets/uploads/products/104b14f41b728717.jpg',
  'Chậu nhựa treo nhẹ, kèm dây treo chắc chắn, phù hợp ban công và cửa sổ.\nKích thước: đường kính 15 cm.', 0, '2026-11-29 09:00:00'),
-(12, 3, 'Chậu Gốm Men Xanh', 150000, 0, 'assets/uploads/products/chau-gom-men-xanh.jpg',
- 'Chậu gốm men xanh thủ công, mỗi chiếc có màu men hơi khác nhau.\nKích thước: đường kính 20 cm, cao 18 cm.\n(Sản phẩm hiện đang tạm hết hàng.)', 0, '2026-11-29 09:30:00'),
+(12, 3, 'Chậu Gốm Men Xanh', 150000, 20, 'assets/uploads/products/4e78b4e00b64dcd7.jpg',
+ 'Chậu gốm men xanh thủ công, mỗi chiếc có màu men hơi khác nhau.\nKích thước: đường kính 20 cm, cao 18 cm.', 0, '2026-11-29 09:30:00'),
 
 -- Dụng cụ làm vườn
-(13, 4, 'Kéo Cắt Tỉa Cành', 95000, 25, 'assets/uploads/products/keo-cat-tia.jpg',
+(13, 4, 'Kéo Cắt Tỉa Cành', 95000, 25, 'assets/uploads/products/b7cda93c01e66e40.jpg',
  'Kéo cắt tỉa cành lưỡi thép không gỉ, tay cầm bọc cao su chống trượt.\nChiều dài: 20 cm.\nCắt được cành có đường kính tới 15 mm.', 1, '2026-11-30 08:00:00'),
-(14, 4, 'Bình Tưới Cây 2 Lít', 65000, 29, 'assets/uploads/products/binh-tuoi-cay.jpg',
+(14, 4, 'Bình Tưới Cây 2 Lít', 65000, 29, 'assets/uploads/products/f9604f4db489e5b8.jpg',
  'Bình tưới cây dung tích 2 lít, vòi dài giúp tưới chính xác vào gốc.\nChất liệu: nhựa PP cao cấp.', 0, '2026-11-30 08:20:00'),
-(15, 4, 'Bộ Xẻng Mini 3 Món', 80000, 40, 'assets/uploads/products/bo-xeng-mini.jpg',
+(15, 4, 'Bộ Xẻng Mini 3 Món', 80000, 40, 'assets/uploads/products/d3d0d4b6c1ae6673.webp',
  'Bộ 3 dụng cụ gồm xẻng, cuốc nhỏ và cào, dùng để xới đất và thay chậu.\nChất liệu: thép carbon, cán gỗ.', 0, '2026-12-01 09:00:00'),
-(16, 4, 'Bình Xịt Phun Sương 500ml', 55000, 49, 'assets/uploads/products/binh-xit-phun-suong.jpg',
+(16, 4, 'Bình Xịt Phun Sương 500ml', 55000, 49, 'assets/uploads/products/d961430d168deee6.jpg',
  'Bình xịt phun sương dung tích 500 ml, tia nước mịn, phù hợp tưới sen đá và cây cần độ ẩm.\nChất liệu: nhựa PET.', 0, '2026-12-01 09:30:00'),
-(17, 4, 'Găng Tay Làm Vườn', 35000, 70, 'assets/uploads/products/gang-tay-lam-vuon.jpg',
+(17, 4, 'Găng Tay Làm Vườn', 35000, 70, 'assets/uploads/products/b203261f0652c8c2.webp',
  'Găng tay làm vườn chống gai, thoáng khí, phủ cao su ở lòng bàn tay.\nKích thước: freesize.', 0, '2026-12-02 08:00:00'),
 
 -- Phân bón
-(18, 5, 'Phân Hữu Cơ Trùn Quế 1kg', 45000, 97, 'assets/uploads/products/phan-trun-que.jpg',
+(18, 5, 'Phân Hữu Cơ Trùn Quế 1kg', 45000, 97, 'assets/uploads/products/99ad64a1881b229c.png',
  'Phân trùn quế nguyên chất, giàu dinh dưỡng, giúp cải tạo đất tơi xốp.\nCách dùng: trộn đều với đất trồng hoặc rải quanh gốc, 2 tuần/lần.\nKhối lượng: 1 kg.', 1, '2026-12-02 09:00:00'),
-(19, 5, 'Phân NPK Dạng Hạt 500g', 38000, 90, 'assets/uploads/products/phan-npk.jpg',
+(19, 5, 'Phân NPK Dạng Hạt 500g', 38000, 90, 'assets/uploads/products/2d1c71539ed2ef1f.webp',
  'Phân NPK dạng hạt tan chậm, cung cấp đủ đạm, lân, kali cho cây.\nCách dùng: 3 - 5 g/chậu nhỏ, 1 tháng/lần.\nKhối lượng: 500 g.', 0, '2026-12-02 09:30:00'),
-(20, 5, 'Đất Trồng Sen Đá 5dm3', 60000, 54, 'assets/uploads/products/dat-trong-sen-da.jpg',
+(20, 5, 'Đất Trồng Sen Đá 5dm3', 60000, 55, 'assets/uploads/products/29a93f0a03e424d5.jpg',
  'Đất trồng chuyên dụng cho sen đá và xương rồng, thoát nước nhanh, tơi xốp.\nThành phần: đất sạch, đá trân châu, xơ dừa xử lý.\nThể tích: 5 dm3.', 0, '2026-12-03 08:00:00');
 
 -- ---------------------------------------------------------------------
